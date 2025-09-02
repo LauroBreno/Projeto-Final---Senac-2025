@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redefinir Senha</title>
+  <link rel="stylesheet" href="../Css/pg_cadastro.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    /* Aumentar fonte */
+    .h4-pag, .h4-1-pag {
+      font-size: 18px;
+    }
+    .footer {
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <div class="logo">
+        <img src="../Img/logo_colorida_senac.png" alt="Logo do Senac">
+      </div>
+
+      <h4 class="h4-pag">Nova senha</h4>
+      <h4 class="h4-1-pag">Escolha uma senha segura</h4>
+
+      <form id="formNovaSenha">
+        <div class="form-group input-wrapper">
+          <label for="senha">Nova senha</label>
+          <input type="password" id="senha" placeholder="Mínimo 8 caracteres." required>
+          <div class="olhinho">
+          <span class="toggle-password" onclick="togglePasswordVisibility('senha')">
+            <i class="fas fa-eye"></i>
+          </span>
+          </div>
+        </div>
+
+        <div class="form-group input-wrapper">
+          <label for="confirmar">Confirmar nova senha</label>
+          <input type="password" id="confirmar" placeholder="Repita a senha." required>
+          <span class="toggle-password" onclick="togglePasswordVisibility('confirmar')">
+            <i class="fas fa-eye"></i>
+          </span>
+        </div>
+
+        <button type="submit" class="botao-recuperar">Redefinir senha</button>
+      </form>
+
+      <div class="links">
+        <a href="../Pages/pg_esqueceu.html">Cancelar</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePasswordVisibility(fieldId) {
+      const field = document.getElementById(fieldId);
+      const icon = field.nextElementSibling.querySelector('i');
+      
+      if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        field.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    document.getElementById("formNovaSenha").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const senha = document.getElementById("senha").value;
+      const confirmar = document.getElementById("confirmar").value;
+
+      if (senha.length < 8) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Senha muito curta!',
+          text: 'Use pelo menos 8 caracteres.'
+        });
+        return;
+      }
+
+      if (senha !== confirmar) {
+        Swal.fire({
+          icon: 'error',
+          title: 'As senhas não coincidem!',
+          text: 'Tente novamente.'
+        });
+        return;
+      }
+
+      Swal.fire({
+        title: 'Salvando nova senha...',
+        timer: 2000,
+        didOpen: () => Swal.showLoading()
+      }).then(() => {
+        Swal.fire({
+          icon: 'success',
+          title: 'Senha redefinida!',
+          text: 'Você será redirecionado para a tela de login.'
+        }).then(() => {
+          window.location.href = "pg_login.html";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

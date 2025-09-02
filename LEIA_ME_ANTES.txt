@@ -1,0 +1,2 @@
+RepositorioPI - abrange os arquivos com back-end funcionando, mas front-end prejudicado;
+PROJETO-INTEGRADOR- abrange arquivos com front-end concluído, mas sem back-end.
